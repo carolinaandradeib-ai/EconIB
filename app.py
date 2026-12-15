@@ -190,6 +190,12 @@ def api_edit_definition(obj_id):
     if not store.is_user_item("definitions", obj_id):
         return jsonify({"errors": ["Only items you created can be edited or deleted."]}), 403
     if request.method == "DELETE":
+        block=store.kits_need(obj_id)
+        if block:
+            names=", ".join(k["title"] for k in block)
+            return jsonify({"errors":[f"This is the only definition in: {names}."
+                                      " Delete that Study Kit first"]}),409
+    
         store.delete("definitions", obj_id)
         return jsonify({"ok": True})
     store.update("definitions", obj_id, request.get_json())
@@ -274,6 +280,13 @@ def api_add_kit():
     errors = kit.validate()
     if errors:
         return jsonify({"errors": errors}), 400
+    if not isinstance(kit.section, str) or kit.section not in SECTIONS:
+        return jsonify({"errors":["Choose a valid section"]}), 400
+    if kit.subtopic not in SUBTOPICS[kit.section]:
+        return jsonify({"errors":["That subtopic doesn't belong to this section"]}), 400
+    if not isinstance(kit.definition_ids, list) or any(not store.get("definitions",i) for i in kit.definition_ids):
+        return jsonify({"errors": ["One of the linked definitions doesn't exist"]}), 400  
+
     store.add("kits", kit)
     return jsonify(kit.to_dict()), 201
 
@@ -355,6 +368,10 @@ def api_review_flashcard(card_id):
 @app.route("/api/library/toggle", methods=["POST"])
 def api_toggle_library():
     data = request.get_json()
+    collection_for={"definition":"definitions","diagram":"diagrams","rwe":"examples","kit":"kits"}
+    collection = collection_for.get(data.get("type"))
+    if not collection or not store.get(collection, data.get("id")):
+        return jsonify({"errors":["That item doesn't exist"]}), 404
     saved = store.toggle_library(data.get("type"), data.get("id"))
     return jsonify({"saved": saved})
 
