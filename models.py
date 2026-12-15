@@ -1,4 +1,4 @@
-"""models.py, here I have all my öbjects, they are basically the different things the app stores:
+"""models.py, here I have all my objects, they are basically the different things the app stores:
 definitions, diagrams, real world examples, study kits, flashcards and notes.
 Each one is its own class. But the most important one is StudyKit because it links the others together.
 
