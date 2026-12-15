@@ -16,7 +16,7 @@ function noti(msg, isError) {
 // right, especially the error handling. I understood it and reused it everywhere.
 // what it does: sends a request to my flask API and gives back the answer. if something
 // went wrong it shows the error as a noti and returns null so the calling code can stop.
-// EVERY add/edit/delete goes through this one function so error handling lives in one place.
+// Almost every add/edit/delete goes through this one function so error handling lives in one place.
 async function api(method, url, body) {
   const res = await fetch(url, {
     method,
@@ -60,7 +60,7 @@ function applyFilters() {
     const okLevel = !filterState.level || lvl === filterState.level || lvl === "Both";
     const okCountry = !filterState.country || el.dataset.country === filterState.country;
     const okText = !filterState.text || (el.dataset.text || "").includes(filterState.text);
-    const show = okSubtopic && okLevel && okCountry && okText;   // must pass ALL filters
+    const show = okSubtopic && okLevel && okCountry && okText;
     el.classList.toggle("hidden", !show);
     if (show) visible++;
   });
@@ -233,18 +233,33 @@ function setupKitForm(definitions, diagrams, examples) {
   const sectionSel = $("#kit-section");
 
 
+  function makeOption(value,label){
+    const opt= document.createElement("option");
+    opt.value=value;
+    opt.textContent=label
+    return opt;
+  }
+  function fillSelect(select,items,labelkey){
+    select.replaceChildren(makeOption("","- None -"));
+    items.forEach((it)=> select.append(makeOption(it.id,it[labelkey])));
+  }
   function refreshKitOptions() {
     const sec = sectionSel.value;
-    $("#kit-subtopic").innerHTML = SUBTOPICS_ALL[sec]
-      .map((st) => `<option>${st}</option>`).join("");
-    $("#kit-defs").innerHTML = definitions.filter((d) => d.section === sec)
-      .map((d) => `<label><input type="checkbox" value="${d.id}"> ${d.term}</label>`).join("");
-    $("#kit-diagram").innerHTML = '<option value="">— None —</option>' +
-      diagrams.filter((d) => d.section === sec)
-        .map((d) => `<option value="${d.id}">${d.title}</option>`).join("");
-    $("#kit-rwe").innerHTML = '<option value="">— None —</option>' +
-      examples.filter((x) => x.section === sec)
-        .map((x) => `<option value="${x.id}">${x.title}</option>`).join("");
+    $("#kit-subtopic").replaceChildren(...SUBTOPICS_ALL[sec].map((st) => makeOption(st, st)));
+
+    const defsBox = $("#kit-defs");
+    defsBox.replaceChildren();
+    definitions.filter((d) => d.section === sec).forEach((d) => {
+      const label = document.createElement("label");
+      const box = document.createElement("input");
+      box.type = "checkbox";
+      box.value = d.id;
+      label.append(box, " " + d.term);
+      defsBox.append(label);
+    });
+
+    fillSelect($("#kit-diagram"), diagrams.filter((d) => d.section === sec), "title");
+    fillSelect($("#kit-rwe"), examples.filter((x) => x.section === sec), "title");
   }
   sectionSel.addEventListener("change", refreshKitOptions);
   refreshKitOptions();
@@ -263,8 +278,8 @@ function setupKitForm(definitions, diagrams, examples) {
       method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify(body),
     });
-    const data = await res.json();
-    if (!res.ok) { showErrors("kit-errors", data.errors); return; }   // show what's missing
+    const data = await res.json().catch(() => ({}));   // safe even if the reply isn't JSON
+    if (!res.ok) { showErrors("kit-errors", data.errors || ["Something went wrong"]); return; }
     noti("Study Kit created 📦");
     location.reload();
   });
@@ -369,15 +384,22 @@ function setupFlashcards() {
   });
 
 
-  $all("[data-rate]").forEach((btn) => btn.addEventListener("click", async () => {
+  let busy = false;
+  const rateButtons = $all("[data-rate]");
+  rateButtons.forEach((btn)=>btn.addEventListener("click", async()=>{
+    if (busy) return;
+    busy=true;
+    rateButtons.forEach((b)=>(b.disabled = true));
     const c = queue[index];
-    const data = await api("POST", `/api/flashcards/${c.id}/review`,
-      { rating: btn.dataset.rate });
-    if (!data) return;
+    const data= await api("POST",`/api/flashcards/${c.id}/review`,
+      {rating: btn.dataset.rate});
+    rateButtons.forEach((b)=>(b.disabled=false));
+    busy=false;
+    if(!data) return;
     done++;
     index++;
     showCard();
-  }));
+  }))
 
   api("GET", "/api/flashcards/due").then((cards) => {
     queue = cards || [];
