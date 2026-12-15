@@ -57,15 +57,24 @@ class DataStore:
             with open(self.user_file, "w", encoding="utf-8") as f:
                 json.dump(data, f, indent=2, ensure_ascii=False)
             return data
-        with open(self.user_file, encoding="utf-8") as f:
-            data = json.load(f)
+        try:
+            with open(self.user_file, encoding="utf-8") as f:
+                data = json.load(f)
+        except json.JSONDecodeError:
+            os.replace(self.user_file, self.user_file +".broken")
+            print("user_data.json was damaged: saved it as user_data.json.broken")
+            data=json.loads(json.dumps(empty_user))
+            self.user=data
+            self.save()
         for key, empty in empty_user.items():
             data.setdefault(key, json.loads(json.dumps(empty)))
         return data
 
     def save(self):
-        with open(self.user_file, "w", encoding="utf-8") as f:
+        tmp=self.user_file + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as f:
             json.dump(self.user, f, indent=2, ensure_ascii=False)
+        os.replace(tmp,self.user_file)
 
     # reading 
 
@@ -128,8 +137,24 @@ class DataStore:
                                    if f["source_id"] != obj_id]
         self.user["library"] = [s for s in self.user["library"]
                                 if s["id"] != obj_id]
+        for kit in self.user["kits"]:
+            kit["definition_ids"]=[i for i in kit["definition_ids"]
+                                   if i != obj_id]
+            if kit.get("diagram_id")==obj_id:
+                kit["diagram_id"]=None
+            if kit.get("rwe_id")==obj_id:
+                kit["rwe_id"]=None
+        for ex in self.user["examples"]:
+            ex["linked_definition_ids"]=[i for i in ex.get("linked_definition_ids",[])
+                                         if i != obj_id]
+            if ex.get("linked_diagram_id")==obj_id:
+                ex["linked_diagram_id"]=None
+        self.user["example_notes"].pop(obj_id,None)
         self.save()
         return True
+
+    def kits_need(self,def_id):
+        return[k for k in self.user["kits"] if k["definition_ids"]==[def_id]]
 
     #  library 
 
