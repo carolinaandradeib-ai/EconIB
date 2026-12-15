@@ -17,79 +17,123 @@
       "diagram_id": "dia-price-ceiling",
       "rwe_id": "rwe-berlin-rent",
       "created": "2026-07-16"
+    },
+    {
+      "id": "kit-3dc6b0",
+      "title": "Price Floors Kit",
+      "section": "micro",
+      "subtopic": "Government Intervention",
+      "definition_ids": [
+        "def-supply",
+        "def-price-floor"
+      ],
+      "diagram_id": "dia-price-floor",
+      "rwe_id": "rwe-uk-living-wage",
+      "created": "2026-12-13"
+    },
+    {
+      "id": "kit-e039a2",
+      "title": "Kit A",
+      "section": "micro",
+      "subtopic": "Demand & Supply",
+      "definition_ids": [
+        "def-demand"
+      ],
+      "diagram_id": "dia-market-eq",
+      "rwe_id": "rwe-berlin-rent",
+      "created": "2026-12-14"
     }
   ],
-  "notes": [],
+  "notes": [
+    {
+      "id": "note-54ff50",
+      "title": "Restart test",
+      "content": "This note should survive a restart",
+      "updated": "2026-12-14"
+    }
+  ],
   "flashcards": [
     {
       "id": "fc-8783a3",
       "source_type": "definition",
       "source_id": "def-demand",
       "box": 5,
-      "next_review": "2026-09-16",
-      "last_reviewed": "2026-09-02"
+      "next_review": "2026-12-27",
+      "last_reviewed": "2026-12-13"
     },
     {
       "id": "fc-0e13e5",
       "source_type": "definition",
       "source_id": "def-supply",
       "box": 5,
-      "next_review": "2026-08-30",
-      "last_reviewed": "2026-08-16"
+      "next_review": "2026-12-28",
+      "last_reviewed": "2026-12-14"
     },
     {
       "id": "fc-e196e5",
       "source_type": "rwe",
       "source_id": "rwe-uk-sugar-tax",
-      "box": 3,
-      "next_review": "2026-08-20",
-      "last_reviewed": "2026-08-16"
+      "box": 4,
+      "next_review": "2026-12-21",
+      "last_reviewed": "2026-12-14"
     },
     {
       "id": "fc-82bc15",
       "source_type": "definition",
       "source_id": "def-law-demand",
-      "box": 4,
-      "next_review": "2026-08-23",
-      "last_reviewed": "2026-08-16"
+      "box": 5,
+      "next_review": "2026-12-28",
+      "last_reviewed": "2026-12-14"
     },
     {
       "id": "fc-f28ce2",
       "source_type": "definition",
       "source_id": "def-market-eq",
-      "box": 4,
-      "next_review": "2026-08-23",
-      "last_reviewed": "2026-08-16"
+      "box": 5,
+      "next_review": "2026-12-28",
+      "last_reviewed": "2026-12-14"
     },
     {
       "id": "fc-89de3c",
       "source_type": "definition",
       "source_id": "def-ceteris",
-      "box": 2,
-      "next_review": "2026-08-18",
-      "last_reviewed": "2026-08-16"
+      "box": 4,
+      "next_review": "2026-12-22",
+      "last_reviewed": "2026-12-15"
     },
     {
       "id": "fc-758e6a",
       "source_type": "definition",
       "source_id": "def-ped",
-      "box": 2,
-      "next_review": "2026-08-18",
-      "last_reviewed": "2026-08-16"
+      "box": 3,
+      "next_review": "2026-12-14",
+      "last_reviewed": "2026-12-14"
     },
     {
       "id": "fc-75ec42",
       "source_type": "definition",
       "source_id": "def-gdp",
-      "box": 3,
-      "next_review": "2026-08-20",
-      "last_reviewed": "2026-08-16"
+      "box": 4,
+      "next_review": "2026-12-21",
+      "last_reviewed": "2026-12-14"
+    },
+    {
+      "id": "fc-826e67",
+      "source_type": "definition",
+      "source_id": "def-market-failure",
+      "box": 2,
+      "next_review": "2026-12-16",
+      "last_reviewed": "2026-12-14"
     }
   ],
   "library": [
     {
       "type": "definition",
       "id": "def-law-demand"
+    },
+    {
+      "type": "definition",
+      "id": "def-demand"
     }
   ],
   "example_notes": {
