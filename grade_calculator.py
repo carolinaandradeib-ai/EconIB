@@ -2,7 +2,7 @@
 it uses the 2027 IB Economics weightings (first exams 2027):
   SL: Paper 1 = 30%, Paper 2 = 40%, IA = 30%
   HL: Paper 1 = 20%, Paper 2 = 30%, Paper 3 = 30%, IA = 20%
-the boundaries are approximations for now since the real 2027 ones aren't out yet."""
+the boundaries are the May 2026 SL and HL (from RevisionDojo) for now since the real 2027 ones aren't out yet."""
 
 components = {
     "SL": [
@@ -17,7 +17,10 @@ components = {
         ("ia", "Internal Assessment (Portfolio)", 45, 0.20),
     ],
 }
-boundaries = [(77, 7), (63, 6), (51, 5), (39, 4), (28, 3), (15, 2), (0, 1)]
+boundaries = {
+    "SL":[(74, 7), (62, 6), (52, 5), (40, 4), (26, 3), (12, 2), (0, 1)],
+    "HL":[(74, 7), (64, 6), (53, 5), (43, 4), (30, 3), (15, 2), (0, 1)]
+    }
 
 
 def calculate(level, marks):
@@ -37,9 +40,10 @@ def calculate(level, marks):
             "contribution": round(contribution, 1),
         })
 
+    overall=round(overall,1)
     grade =1
     boundary =0
-    for cutoff, g in boundaries:
+    for cutoff, g in boundaries[level]:
         if overall >= cutoff:
             grade = g
             boundary =cutoff
@@ -47,7 +51,7 @@ def calculate(level, marks):
 
     return {
         "level": level,
-        "overall":round(overall, 1),
+        "overall": overall,
         "grade": grade,
         "boundary": boundary,
         "breakdown": breakdown,
