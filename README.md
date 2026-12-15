@@ -20,4 +20,4 @@ EconIB is an offline revision hub that runs locally for IB Economics students th
 - data/user_data.json: your own data (created empty if missing)
 
 ## Author
-Carolina Andrade De Paula, IB Computer Science IA, 2027
+Carolina Andrade De Paula, 2027
